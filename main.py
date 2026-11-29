@@ -26,53 +26,6 @@ from src.constants import (
     ACTIVATIONS
     )
 
-# optimal_parameters = {
-#     "hidden_layers": (64,),
-#     "activation": "relu",
-#     "learning_rate": 0.001,
-#     "batch_size": 1024
-# }
-#
-# # Load the complete dataset
-# x, y = load_dataset(sample_size=1000)
-#
-# # Test the neural network configurations
-# grid_search(x, y, epochs=600)
-#
-# model_c = ModelC(
-#     filepath=DATA,
-#     optimal_parameters=optimal_parameters,
-#     random_state=42
-# )
-#
-# # load data
-# model_c.load_data(2000)
-#
-# # polynomial regression optimization
-# print("\nOptimizing Polynomial Regression...")
-#
-# polynomial_results, polynomial_summary, optimal_degree = (model_c.optimize_polynomial_regression())
-#
-# print("\nPolynomial Regression Results:")
-# print(polynomial_summary)
-# print(f"\nOptimal polynomial degree: {optimal_degree}")
-#
-# # weight decay optimization
-# print("\nOptimizing Weight Decay...")
-#
-# weight_decay_results, weight_decay_summary, optimal_weight_decay = (model_c.optimize_weight_decay())
-#
-# print("\nWeight Decay Results:")
-# print(weight_decay_summary)
-# print(f"\nOptimal weight decay: {optimal_weight_decay}")
-#
-# # final results
-# print("\nModel C optimization completed!")
-#
-# print("\nFinal Results:")
-# print(f"Optimal polynomial degree: {optimal_degree}")
-# print(f"Optimal weight decay: {optimal_weight_decay}")
-
 random.seed(RANDOM_STATE)
 np.random.seed(RANDOM_STATE)
 torch.manual_seed(RANDOM_STATE)
