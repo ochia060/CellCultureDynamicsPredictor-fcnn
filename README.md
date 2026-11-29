@@ -20,3 +20,4 @@ of 4 gives the best fit.
 In comparison to the ideal neural network model found, the polynomial regression model trains at a faster rate,
 however has an overall larger average NRMSE.
 # NeuralNetwork
+# NeuralNetwork
