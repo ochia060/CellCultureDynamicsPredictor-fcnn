@@ -52,10 +52,10 @@ at most. This can also be seen graphically in Figure X.
 
 This figure shows the mean NRMSE values for each target parameter (growth, death, and production rate) with increasing 
 weight decay value. Although the mean NRMSE is different for each target parameter, the general trend for each is the
-same, where there is very little change in vale with a change in weight decay.
+same, where there is very little change in vale with a change in weight decay.\
 
 The small difference in weight decay values (0.0002% difference) may be attributed to random system noise, therefore for
-the purpose of simplicity, a weight decay value of 0 was used as the optimal in the optimal model of the neural network.
+the purpose of simplicity, a weight decay value of 0 was used as the optimal in the optimal model of the neural network.\
 
 The training time between the different weight decay values was also compared
 

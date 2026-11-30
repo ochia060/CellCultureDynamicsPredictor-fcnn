@@ -1,4 +1,4 @@
-hidden_layers,activation,weight_decay,batch_size,learning_rate,Target,RMSE,NRMSE,Training Time [s]
-"(16, 32, 64, 32, 16)",tanh,0.0,1024,0.001,Specific Growth Rate [d^-1],0.026272227107608424,0.39212279265087197,25.575753375000204
-"(16, 32, 64, 32, 16)",tanh,0.0,1024,0.001,Specific Death Rate [d^-1],0.0032299772263465446,0.269164768862212,25.575753375000204
-"(16, 32, 64, 32, 16)",tanh,0.0,1024,0.001,Specific Production Rate [pg cell^-1 d^-1],2.467889862267385,0.4621516596006339,25.575753375000204
+activation,batch_size,hidden_layers,learning_rate,weight_decay,Target,RMSE,NRMSE,Training Time [s]
+tanh,1024,"(64, 64, 64, 32, 16, 8)",0.001,0.0,Specific Growth Rate [d^-1],0.025967847269268447,0.38757980998908126,27.13756891599951
+tanh,1024,"(64, 64, 64, 32, 16, 8)",0.001,0.0,Specific Death Rate [d^-1],0.0032272234450683186,0.26893528708902653,27.13756891599951
+tanh,1024,"(64, 64, 64, 32, 16, 8)",0.001,0.0,Specific Production Rate [pg cell^-1 d^-1],2.475218068851002,0.4635239829308993,27.13756891599951
