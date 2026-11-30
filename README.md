@@ -20,7 +20,7 @@ performance may be assessed.
 ## Analysis
 ### Optimal hyperparameters
 The optimal values found for the hyperparameters hidden_layers, activation, learning_rate, batch_size, and weight_decay
-are summarised below in Table X.
+are summarized below in Table X.
 
 Table X. Optimal hyperparameter values for the neural network
 |Hyperparameter|Optimal Value|
