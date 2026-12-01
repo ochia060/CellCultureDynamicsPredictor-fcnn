@@ -111,17 +111,20 @@ the influence of the learning rate and batch size on the model's prediction perf
 hyperparameters constant. This allows us to isolate the effect and actually draw a correlation between the hyperparameters 
 and the effects observed. 
 
-Five learning rates [0.0001, 0.0003, 0.001, 0.003, 0.01] allows us to test out within the recommended range without having 
-increments that are too big and five batch sizes [128, 256, 512, 1024 ,2048] are tested these batch sizes were chosen 
-because by doubling the batch size we can see if we observe improvement each time and have a cutoff value (or a value where 
-the prediction ability decreases. The learning rate controls how much the network's weights are adjusted after each batch 
-for example a 0.0001 learning rate is slow but allows us to not overshoot compared to 0.01 which is a big step. The batch 
-size determines how many observations are processed before these adjustments are made.  
+Five learning rates [0.0003, 0.001, 0.003, 0.006, 0.01] allows us to test out within the recommended range without having increments that
+are too big and five batch sizes [128, 256, 512, 1024 ,2048] are tested these batch sizes were chosen because by doubling the batch size we
+can see if we observe improvement each time and have a cutoff value (or a value where the prediction ability decreases. The learning rate 
+controls how much the network's weights are adjusted after each batch for example a 0.0001 learning rate is slow but allows us to not 
+overshoot compared to 0.01 which is a big step. The batch size determines how many observations are processed before these adjustments are
+made. 
+
 
 For each value, the model is evaluated using 3-fold cross-validation on the complete dataset. The complete dataset is 
 divided into 3 parts, with the model trained on two parts and tested on the remaining part for each cross validation 
 different sections of the datasets are used. The mean and standard deviation of RMSE and NRMSE are  calculated each time 
-to assess how consistently the model performs. 
+to assess how consistently the model performs.
+
+
 
 ### Weight decay optimization
 Weight decay optimization is implemented through the weight_decay_optimization function. The purpose of this stage is
@@ -145,20 +148,19 @@ performance may be assessed.
 
 ## Analysis
 ### Selection of number of epochs
-A preliminary neural network with the architecture (16, 8) was trained for 1,000 epochs using the complete dataset. As 
-shown in the training and validation loss figure, both losses decreased rapidly during the first epochs, indicating that 
-the network was learning to make more accurate predictions. After about 100 epochs, the improvement became slower, and 
-the curve didn’t show much improvement between 200 and 300 epochs leading us to pick 300 epochs as it allowed to not pick 
-too many of them which decreases computational time and allowed us to englobe enough values.
+A neural network with the architecture (32,32,32) was trained for 1,000 epochs using the complete dataset. As shown in the training and 
+validation loss figure, both losses decreased rapidly during the first epochs, indicating that the network was learning to make more 
+accurate predictions. After about 100 epochs, the improvement became slower, and the curve didn’t show much improvement between 200 and 300
+epochs leading us to pick 300 epochs as it allowed to not pick too many of them which decreases computational time and allowed us to 
+englobe enough values. 
 
 Figure 1. Epoch loss
 ![epoch_loss.png](figures/epoch_loss.png)
 
-Since the best model architecture did not have an identical architecture as the preliminary one we also tested it out 
-and the loss curve confirmed our choice, for this specific model architecture, the 300 epochs was enough. 
-
 Figure 2. Loss curve for the optimized model
 ![best_model_loss.png](figures/best_model_loss.png)
+
+
 
 ### Initial neural network comparison
 The initial comparison was performed to identify a promising neural network architecture and activation function before 
@@ -365,6 +367,31 @@ additional regularization when it does not provide a significant reduction in pr
 The mean training times are also comparable across the five weight decay values, ranging from approximately 16 to 17 seconds.
 Thus, a difference in weight decay value does not seem to have a significant impact on computational time either.
 
+### Impact of batch size and learning rate on model error
+
+Figure 5.a. Mean NRMSE of target parameters with change in batch size
+![lr_batch_batch_size.png](figures/lr_batch_batch_size.png)
+
+Figure 5.b Mean NRMSE of target parameters with change in learning rate
+![lr_batch_learning_rate.png](figures/lr_batch_learning_rate.png)
+
+Five learning rates were investigated using 3-fold cross-validation, with the other hyperparameters held constant. This was done to 
+determine how the size of the weight adjustments affected the network's prediction accuracy.
+
+The available results show that a learning rate of 0.0003 produced a mean NRMSE of approximately 0.3908, while increasing the learning rate
+to 0.001 reduced it to 0.3835. A learning rate of 0.003 gave a mean NRMSE of approximately 0.3830, and increasing it further to 0.006 
+increased the NMRSE to 0.3843. This shows us that increasing the learning rate indefinitely does not always guarantee improvement but that 
+keeping it as low as possible won’t mean we’re closer to the real value as demonstrated by the NRMSE of 0.003 being higher than the one for 
+0.001. One could argue that their NRMSE are quite similar and we could err on the side of caution however as mentioned before, smaller 
+steps take longer which can overload the system if the dataset becomes bigger.
+
+Then for batch size we notice that its effect are starker when it comes to training time going from 128 to 256 decrease training time by 
+approximately 6s. A batch size of 512 was chosen since it has the lowest average NRMSE  and a shorter training time although not the 
+shortest which would be a batch size of 1024. 1024 would also be a reasonable choice because its NRMSE is very close to the 512 batch size 
+however, once again, the added complexity doesn’t offer many benefits so the simpler hyperparameter is chosen.
+
+
+
 ## Comparison with optimized polynomial regression model
 The optimized polynomial regression model was evaluated to compare the predictive performance and computational time 
 with those of the neural network. Polynomial degrees from 1 to 4 were investigated using 3-fold cross validation. 
@@ -382,13 +409,13 @@ Table 8. Average NRMSE and mean training time for different polynomial degrees
 The results show that increasing the polynomial degree improves prediction accuracy, indicated by the decreasing values 
 for the average NRMSE. This result is also demonstrated in Figure 5, which presents the mean NRMSE for each target parameter
 
-Figure 5. Mean NRMSE of target parameters with change in polynomial degree
+Figure 6. Mean NRMSE of target parameters with change in polynomial degree
 ![polynomial_degree_analysis.png](figures/polynomial_degree_analysis.png)
 
 The predictive performance of the optimized polynomial regression model was further evaluated by comparing it's predicted
 values with the actual values for each target parameter, as illustrated in Figure 6.
 
-Figure 6. Actual vs predicted values of the optimized polynomial regression model
+Figure 7. Actual vs predicted values of the optimized polynomial regression model
 ![polynomial_actual_vs_predicted.png](figures/polynomial_actual_vs_predicted.png)
 
 The closer the predicted values are to the diagonal line representing perfect prediction, the more accurately the model
