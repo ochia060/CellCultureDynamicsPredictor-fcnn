@@ -422,6 +422,11 @@ values with the actual values for each target parameter, as illustrated in Figur
 Figure 7. Actual vs predicted values of the optimized polynomial regression model
 ![polynomial_actual_vs_predicted.png](figures/polynomial_actual_vs_predicted.png)
 
+This was compared with the predictive performance of the optimized neural network, shown below in Figure 8.
+
+Figure 8. Actual vs predicted values of the final optimized neural network model
+<img width="4500" height="1200" alt="final_model_predictions" src="https://github.com/user-attachments/assets/57c0471d-39a1-424b-928d-d12fa76a49fd" />
+
 The closer the predicted values are to the diagonal line representing perfect prediction, the more accurately the model
 reproduces the actual values. This provides a visual assessment of the model's ability to predict the specific growth rate,
 specific death rate, and the specific production rate.
