@@ -411,13 +411,13 @@ Table 8. Average NRMSE and mean training time for different polynomial degrees
 |4                |0.05067      |0.29924               |
 
 The results show that increasing the polynomial degree improves prediction accuracy, indicated by the decreasing values 
-for the average NRMSE. This result is also demonstrated in Figure 5, which presents the mean NRMSE for each target parameter
+for the average NRMSE. This result is also demonstrated in Figure 6, which presents the mean NRMSE for each target parameter
 
 Figure 6. Mean NRMSE of target parameters with change in polynomial degree
 ![polynomial_degree_analysis.png](figures/polynomial_degree_analysis.png)
 
 The predictive performance of the optimized polynomial regression model was further evaluated by comparing it's predicted
-values with the actual values for each target parameter, as illustrated in Figure 6.
+values with the actual values for each target parameter, as illustrated in Figure 7.
 
 Figure 7. Actual vs predicted values of the optimized polynomial regression model
 ![polynomial_actual_vs_predicted.png](figures/polynomial_actual_vs_predicted.png)
@@ -433,7 +433,7 @@ specific death rate, and the specific production rate.
 
 When comparing the optimized polynomial regression model with the optimized neural network, it can be seen that the neural
 network results in a larger average NRMSE 0f 0.37377 in comparison to 0.05067 for polynomial regression, and a larger 
-average training time of about 16s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
+average training time of about 20.04s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
 From this, it can be concluded that the optimized polynomial model outperforms the neural network in prediction accuracy 
 and computational efficiency.
 
