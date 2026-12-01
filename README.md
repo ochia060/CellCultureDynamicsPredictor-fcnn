@@ -295,39 +295,42 @@ The optimal weight decay value was found to be 0.0. This value was chosen based 
 values for all target parameters across a 4-fold cross validation, while keeping the other neural network hyperparameters 
 constant. The average NRMSE across the three target parameters (specific growth rate, specific death rate, and specific 
 production rate) was calculated for each weight decay value, and the value corresponding to the lowest average NRMSE was 
-chosen as the optimal value. The results of this comparison are compiled below in Table XX.
+chosen as the optimal value. The results of this comparison are compiled below in Table 5.
 
-Table X. Average NRMSE and mean training time for weight decay values
+Table 5. Average NRMSE and mean training time for weight decay values
 |Weight Decay|Average NRMSE |Mean Training Time (s) |
 |------------|--------------|-----------------------|
-|0           |0.383682      |22.770705              |
-|0.00001     |0.383682      |20.935114              |
-|0.0001      |0.383683      |21.841018              |
-|0.001       |0.383691      |22.434116              |
-|0.01        |0.383789      |22.430567              |
+|0           |0.38446       |16.69633               |
+|0.00001     |0.38446       |16.50949               |
+|0.0001      |0.38446       |16.34126               |
+|0.001       |0.38442       |16.52427               |
+|0.01        |0.38422       |16.40143               |
 
 The results indicate that weight decay has a negligible influence on the overall prediction error within the investigated
-range. All average NRMSE values are very similar, differing by 0.028% between the largest and smallest values. 
-The same trend can be observed in Figure X, which presents the mean NRMSE for each target parameter.
+range. All average NRMSE values are very similar, differing by 0.062% between the largest and smallest values. 
+The same trend can be observed in Figure 4, which presents the mean NRMSE for each target parameter.
 
-INSERT FIGURE
+Figure 4. Mean NRMSE of target parameters with change in weight decay
+![weight_decay_analysis.png](figures/weight_decay_analysis.png)
 
 Although the NRMSE varies slightly between weight decay values, the changes are minimal for all three target parameters. 
 Increasing the weight decay did not produce a meaningful improvement in prediction accuracy of the model. The average NRMSE
-values obtained between weight decay values of 0.0 and 0.00001 were identical, indicating that these values produce
-effectively equivalent results. Because of this, a weight decay value of 0.0 was selected for the final neural network model,
-as this avoids introducing additional regularization when it does not provide a significant reduction in prediction error.
+values obtained between weight decay values of 0.0, 0.00001 , and 0.0001 were identical, indicating that these values produce
+effectively equivalent results. The average NRMSE values for weight decay values of 0.001 and 0.01 differed slightly from
+those obtained for 0.0, 0.00001, and 0.0001, however this small variation may be attributed to system noise.
+Because of this, a weight decay value of 0.0 was selected for the final neural network model, as this avoids introducing 
+additional regularization when it does not provide a significant reduction in prediction error.
 
-The mean training times are also comparable across the five weight decay values, ranging from approximately 21 to 23 seconds.
+The mean training times are also comparable across the five weight decay values, ranging from approximately 16 to 17 seconds.
 Thus, a difference in weight decay value does not seem to have a significant impact on computational time either.
 
 ## Comparison with optimized polynomial regression model
 The optimized polynomial regression model was evaluated to compare the predictive performance and computational time 
 with those of the neural network. Polynomial degrees from 1 to 4 were investigated using 3-fold cross validation. 
 The average NRMSE across the three target parameters was calculated and compared, and the degree corresponding to the
-lowest average NRMSE was selected as the optimal. The results are presented in Table X.
+lowest average NRMSE was selected as the optimal. The results are presented in Table 6.
 
-Table X. Average NRMSE and mean training time for different polynomial degrees
+Table 6. Average NRMSE and mean training time for different polynomial degrees
 |Polynomial Degree|Average NRMSE|Mean Training Time (s)|
 |-----------------|-------------|----------------------|
 |1                |0.00687      |0.07251               |
@@ -336,12 +339,65 @@ Table X. Average NRMSE and mean training time for different polynomial degrees
 |4                |0.29924      |0.05067               |
 
 The results show that increasing the polynomial degree improves prediction accuracy, indicated by the decreasing values 
-for the average NRMSE. This result is also demonstrated in Figure X, which presents the mean NRMSE for each target parameter
+for the average NRMSE. This result is also demonstrated in Figure 5, which presents the mean NRMSE for each target parameter
 
-INSERT FIGURE
+Figure 5. Mean NRMSE of target parameters with change in polynomial degree
+![polynomial_degree_analysis.png](figures/polynomial_degree_analysis.png)
 
+The predictive performance of the optimized polynomial regression model was further evaluated by comparing it's predicted
+values with the actual values for each target parameter, as illustrated in Figure 6.
+
+Figure 6. Actual vs predicted values of the optimized polynomial regression model
+![polynomial_actual_vs_predicted.png](figures/polynomial_actual_vs_predicted.png)
+
+The closer the predicted values are to the diagonal line representing perfect prediction, the more accurately the model
+reproduces the actual values. This provides a visual assessment of the model's ability to predict the specific growth rate,
+specific death rate, and the specific production rate.
+
+**POLYNOMIAL LOWER NRMSE THAN NEURAL MODEL**
 When comparing the optimized polynomial regression model with the optimized neural network, it can be seen that the neural
-network results in a larger average NRMSE 0f 0.37377 in comparison to 0.05067 for polynomial regression.
+network results in a larger average NRMSE 0f 0.37377 in comparison to 0.05067 for polynomial regression, and a larger 
+average training time of 20.04s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
+From this, it can be concluded that the optimized polynomial model outperforms the neural network in prediction accuracy 
+and computational efficiency.
+
+One explanation for this is that the relationship between the target and input variables may be adequately represented by 
+polynomial functions. A 4th degree polynomial model is able to capture nonlinear relationships and interactions between
+input variables without requiring the more complex architecture of the neural network. Consequently, polynomial regression
+may provide a sufficiently accurate representation of the underlying relationships in the dataset.
+
+Neural networks, in contrast, have a greater number of trainable parameters and require iterative training to adjust their
+weights and biases. Although this allows modeling of complex nonlinear relationships, it also increases the computational 
+requirements and amount of data needed to achieve good generalization. The neural network may not have fully captured
+the relationships within the dataset, possibly due to limitations in the architecture, training duration, or hyperparameter
+configuration.
+
+**POLYNOMIAL HIGHER NRMSE THAN NEURAL MODEL**
+The optimized neural network achieved a lower average NRMSE than the polynomial regression model, indicating better overall 
+prediction accuracy for the three target parameters. However, polynomial regression required substantially 
+less training time. This difference can be explained by the different modeling approaches and computational requirements 
+of the two methods.
+
+The neural network's lower prediction error may be attributed to its ability to learn complex nonlinear relationships 
+between the input variables and target parameters. Through multiple hidden layers and adjustable weights, the neural 
+network can identify more intricate patterns and interactions within the dataset. This flexibility may allow it to 
+represent relationships that cannot be captured as effectively by a 4th degree polynomial model. Additionally, the 
+neural network can learn these relationships through iterative adjustments during training, potentially improving its 
+ability to generalize to unseen observations.
+
+In contrast, polynomial regression uses a predefined mathematical structure to represent relationships between the input 
+and output variables. Although increasing the polynomial degree allows more complex relationships and interactions to be 
+modeled, the model remains restricted to the polynomial terms generated from the input variables. Consequently, it may 
+not capture all the underlying patterns in the dataset as effectively as the neural network. Despite this, polynomial 
+regression still provides a relatively accurate representation of the data while maintaining a much simpler model structure,
+as previously demonstrated in Figure 6 above.
+
+**training time (should apply to either case)**
+The difference in training time is also expected due to the different approaches used by the models. While the neural network
+required about 20 seconds to train, the polynomial regression model required less than 1 second. Polynomial regression 
+involves transforming the input variables into polynomial features and fitting a linear regression model to these features,
+which is a computationally inexpensive process compared to the repeated forward and backward passes required to train the 
+neural network over multiple epochs.
 
 
 
