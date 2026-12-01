@@ -429,8 +429,8 @@ def optimize_learning_rate_batch_size(x, y, best_params, epochs=300):
     os.makedirs("tables", exist_ok=True)
 
     param_values = {
-        "learning_rate": [0.0001, 0.0003, 0.001, 0.003, 0.01],
-        "batch_size":  [256, 512, 1024, 2048, 4096],
+        "learning_rate": [0.0003, 0.001, 0.003, 0.006, 0.01],
+        "batch_size": [128, 256, 512, 1024, 2048],
     }
 
     kf = KFold(n_splits=3, shuffle=True, random_state=0)
