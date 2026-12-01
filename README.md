@@ -187,6 +187,13 @@ Table 1. RMSE, NRMSE, and training time for candidate model hyperparameters
 |tanh      |1024      |(32, 64, 32)            |0.001        |0.0         |0.3752391242065421 |17.88198829209432 |0.026152317518372017              |0.39033309728913457                |0.0032314612891159488            |0.2692884407596624                |2.4889517566082286                               |0.46609583457082937                               |
 |tanh      |1024      |(16, 32, 16)            |0.001        |0.0         |0.37580435882594926|19.31635654112324 |0.02640509643949038               |0.3941059170073191                 |0.003222839790666478             |0.2685699825555398                |2.4816965247260407                               |0.4647371769149889                                |
 
+According to the model ranking table, the configuration with the lowest average NRMSE used the architecture (64, 64, 64, 32, 16, 8) with 
+the tanh activation function. Its average NRMSE was approximately 0.3733. However, a better candidate would be (32, 32, 32) with its 
+simpler architecture with tanh that had an average NRMSE of 0.37377 and required only 16.30 seconds to train. This represents approximately
+25% less training time, while the difference in NRMSE was only 0.00043. These results suggest that increasing the number of hidden layers 
+does not necessarily lead to a large improvement in prediction accuracy. This architecture provides a good NRMSE in regards to the other 
+choices and allows for less computational time. The selection would also depend on what the user values most absolute accuracy or 
+computation time since there is a trade-off but in this case we considered the difference in NRMSE to not be as significant.
 
 
 ### Hyperparameter optimization
