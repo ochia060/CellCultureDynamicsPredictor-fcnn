@@ -161,7 +161,6 @@ Figure 2. Loss curve for the optimized model
 ![best_model_loss.png](figures/best_model_loss.png)
 
 
-
 ### Initial neural network comparison
 The initial comparison was performed to identify a promising neural network architecture and activation function before 
 investigating the remaining hyperparameters. The learning rate, batch size and weight decay were kept constant at 0.001, 
@@ -195,58 +194,10 @@ does not necessarily lead to a large improvement in prediction accuracy. This ar
 choices and allows for less computational time. The selection would also depend on what the user values most absolute accuracy or 
 computation time since there is a trade-off but in this case we considered the difference in NRMSE to not be as significant.
 
-
-### Hyperparameter optimization
-The neural network hyperparameters were optimized to identify a model capable of accurately predicting the specific 
-growth rate, specific death rate, and the specific production rate from the seven input variables. The optimization
-considered five hyperparameters: hidden_layers, activation, learning_rate, batch_size, and weight_decay. Model
-performance was evaluated using the normalized root mean squared error (NRMSE), where a lower value indicates 
-better predictive performance.The optimal values found for the hyperparameters are summarized below in Table 2.
-
-Table 2. Optimal hyperparameter values for the neural network
-|Hyperparameter|Optimal Value|
-|--------------|-------------|
-|Hidden layers |(32, 32, 32) |
-|Activation    |tanh         |
-|Learning rate |0.001        |
-|Batch size    |1024         |
-|Weight decay  |0            |
-
-Hyperparameter search was conducted sequentially where each group of hyperparameters was optimized while the remaining 
-parameters were held constant. This was done to reduce the number of models required to be trained while allowing the 
-influence of individual parameters to be investigated.
-
-The initial architecture and activation-function search considered 25 different hidden-layer configurations, and 4 
-activation functions (sigmoid, tanh, relu, leakyrelu), resulting in 100 combinations. The architectures included networks
-with different numbers of hidden layers and neurons to investigate the effect of network complexity on predictive 
-performance. This allowed both simple and more complex network configurations to be evaluated.
-
-Following the initial search, the learning rate and batch size were optimized independently. Five learning rates 
-(0.0001, 0.0003, 0.001, 0.003, 0.01) were investigated, where the different values were distributed across several
-orders of magnitude to examine the effect of smalller and larger weight updates during training. Five batch sizes 
-(256, 512, 1024, 2048, 4096) were considered to evaluate the influence of batch size on gradient estimation, training 
-efficiency, and predictive performance. Finally, five weight decay values (0, 0.01, 0.001, 0.0001, 0.00001) were tested, 
-allowing analysis of weight decay on model performance.
-
-Overall, the initial optimization evaluated 100 architecture and activated combinations, 5 learning rate values, 
-5 batch size values, and 5 weight decay values. This resulted in 115 distinct parameter configurations, each trained 
-for 300 epochs.
-
-The initial arhitecture and activation function search identified an activation function of tanh and a hidden layer
-architecture of (64, 64, 64, 32, 16, 8) as the best performing combination among the configurations tested. A smaller 
-architecture, however, consisting of 3 hidden layers with 32 neurons each (32, 32,32) was chosen for the final model 
-configuration instead. This is because the smaller architecture reduced model complexity while retaining the capacity 
-to represent nonlinear relationships in the dataset.
-
-The mean NRMSE for the (64, 64, 64, 32, 16, 8) architecture was found to be 0.3733, while the mean NRMSE for the 
-(32, 32,32) architecture was found to be 0.37377, resulting in a 0.13% difference. Because both architectures resulted 
-in similar mean NRMSE values, the smaller one of (32, 32, 32) was chosen for simplicity. A smaller architecture reduces 
-the number of trainable parameters, and could reduce the risk of overfitting.
-
 ### Analysis of actual vs predicted values
 The actual-versus-predicted plot was generated to examine how closely the selected neural network's predictions matched 
 the known target values. The dashed line represents 1:1 ratio meaning that each predicted value is exactly equal to the 
-real value, when datapoints are closer to the line we can infer a smaller prediction errors. This plot is shown below,
+real value, when data points are closer to the line we can infer a smaller prediction errors. This plot is shown below,
 in Figure 3.
 
 Figure 3. Actual vs predicted values of the optimized neural network model
@@ -267,7 +218,7 @@ hyperparameters were optimized yet.
 The selected model was evaluated using 4-fold cross-validation to examine its performance across different portions of 
 the dataset. The results are shown below in Table 3 and Table 4.
 
-Table 3. 4-fold cross validation results for the selected candidate model
+Table 2. 4-fold cross validation results for the selected candidate model
 |Fold     |Target|RMSE                    |NRMSE|Training Time [s]|
 |---------|------|------------------------|-----|-----------------|
 |1        |Specific Growth Rate [d^-1]|0.025934047135455204    |0.3870753303799284|15.25673337513581|
@@ -283,7 +234,7 @@ Table 3. 4-fold cross validation results for the selected candidate model
 |4        |Specific Death Rate [d^-1]|0.003200848818176318    |0.32008488181763184|14.797168416902423|
 |4        |Specific Production Rate [pg cell^-1 d^-1]|2.4519884656529882      |0.4608784297078123|14.797168416902423| 
 
-Table 4. Mean RMSE, mean NRMSE, and standard deviation of RMSE and NRMSE for target parameters.
+Table 3. Mean RMSE, mean NRMSE, and standard deviation of RMSE and NRMSE for target parameters.
 Target   |RMSE_Mean|RMSE_SD                 |NRMSE_Mean|NRMSE_SD|
 |---------|---------|------------------------|----------|--------|
 |Specific Death Rate [d^-1]|0.003201120428066079|2.4555808238194902e-05  |0.2862254835926137|0.02635332222062582|
@@ -295,6 +246,53 @@ Death rate had the lowest normalized error, while production rate had the highes
 were approximately 0.0055, 0.0264 and 0.0038 for growth, death and production, respectively. Which could explain why 
 the average NRMSE was low for the death rate as indicates the SD the NMRSE were not consistent and so their average would 
 be influenced by the general trend.
+
+### Hyperparameter optimization
+The neural network hyperparameters were optimized to identify a model capable of accurately predicting the specific 
+growth rate, specific death rate, and the specific production rate from the seven input variables. The optimization
+considered five hyperparameters: hidden_layers, activation, learning_rate, batch_size, and weight_decay. Model
+performance was evaluated using the normalized root mean squared error (NRMSE), where a lower value indicates 
+better predictive performance.The optimal values found for the hyperparameters are summarized below in Table 2.
+
+Table 4. Optimal hyperparameter values for the neural network
+|Hyperparameter|Optimal Value|
+|--------------|-------------|
+|Hidden layers |(32, 32, 32) |
+|Activation    |tanh         |
+|Learning rate |0.001        |
+|Batch size    |1024         |
+|Weight decay  |0            |
+
+Hyperparameter search was conducted sequentially where each group of hyperparameters was optimized while the remaining 
+parameters were held constant. This was done to reduce the number of models required to be trained while allowing the 
+influence of individual parameters to be investigated.
+
+The initial architecture and activation-function search considered 25 different hidden-layer configurations, and 4 
+activation functions (sigmoid, tanh, relu, leakyrelu), resulting in 100 combinations. The architectures included networks
+with different numbers of hidden layers and neurons to investigate the effect of network complexity on predictive 
+performance. This allowed both simple and more complex network configurations to be evaluated.
+
+Following the initial search, the learning rate and batch size were optimized independently. Five learning rates 
+(0.0003, 0.001, 0.003, 0.006, 0.01) were investigated, where the different values were distributed across several
+orders of magnitude to examine the effect of smalller and larger weight updates during training. Five batch sizes 
+(128, 256, 512, 1024 ,2048) were considered to evaluate the influence of batch size on gradient estimation, training 
+efficiency, and predictive performance. Finally, five weight decay values (0, 0.01, 0.001, 0.0001, 0.00001) were tested, 
+allowing analysis of weight decay on model performance.
+
+Overall, the initial optimization evaluated 100 architecture and activated combinations, 5 learning rate values, 
+5 batch size values, and 5 weight decay values. This resulted in 115 distinct parameter configurations, each trained 
+for 300 epochs.
+
+The initial arhitecture and activation function search identified an activation function of tanh and a hidden layer
+architecture of (64, 64, 64, 32, 16, 8) as the best performing combination among the configurations tested. A smaller 
+architecture, however, consisting of 3 hidden layers with 32 neurons each (32, 32,32) was chosen for the final model 
+configuration instead. This is because the smaller architecture reduced model complexity while retaining the capacity 
+to represent nonlinear relationships in the dataset.
+
+The mean NRMSE for the (64, 64, 64, 32, 16, 8) architecture was found to be 0.3733, while the mean NRMSE for the 
+(32, 32,32) architecture was found to be 0.37377, resulting in a 0.13% difference. Because both architectures resulted 
+in similar mean NRMSE values, the smaller one of (32, 32, 32) was chosen for simplicity. A smaller architecture reduces 
+the number of trainable parameters, and could reduce the risk of overfitting.
 
 ### Impact of hidden layers on model error
 The impact of the number of neurons in each hidden layer was investigated using 3-fold cross validation while keeping the 
@@ -398,7 +396,6 @@ shortest which would be a batch size of 1024. 1024 would also be a reasonable ch
 however, once again, the added complexity doesn’t offer many benefits so the simpler hyperparameter is chosen.
 
 
-
 ## Comparison with optimized polynomial regression model
 The optimized polynomial regression model was evaluated to compare the predictive performance and computational time 
 with those of the neural network. Polynomial degrees from 1 to 4 were investigated using 3-fold cross validation. 
@@ -429,10 +426,9 @@ The closer the predicted values are to the diagonal line representing perfect pr
 reproduces the actual values. This provides a visual assessment of the model's ability to predict the specific growth rate,
 specific death rate, and the specific production rate.
 
-**POLYNOMIAL LOWER NRMSE THAN NEURAL MODEL**\
 When comparing the optimized polynomial regression model with the optimized neural network, it can be seen that the neural
 network results in a larger average NRMSE 0f 0.37377 in comparison to 0.05067 for polynomial regression, and a larger 
-average training time of 20.04s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
+average training time of about 16s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
 From this, it can be concluded that the optimized polynomial model outperforms the neural network in prediction accuracy 
 and computational efficiency.
 
@@ -447,29 +443,8 @@ requirements and amount of data needed to achieve good generalization. The neura
 the relationships within the dataset, possibly due to limitations in the architecture, training duration, or hyperparameter
 configuration.
 
-**POLYNOMIAL HIGHER NRMSE THAN NEURAL MODEL**\
-The optimized neural network achieved a lower average NRMSE than the polynomial regression model, indicating better overall 
-prediction accuracy for the three target parameters. However, polynomial regression required substantially 
-less training time. This difference can be explained by the different modeling approaches and computational requirements 
-of the two methods.
-
-The neural network's lower prediction error may be attributed to its ability to learn complex nonlinear relationships 
-between the input variables and target parameters. Through multiple hidden layers and adjustable weights, the neural 
-network can identify more intricate patterns and interactions within the dataset. This flexibility may allow it to 
-represent relationships that cannot be captured as effectively by a 4th degree polynomial model. Additionally, the 
-neural network can learn these relationships through iterative adjustments during training, potentially improving its 
-ability to generalize to unseen observations.
-
-In contrast, polynomial regression uses a predefined mathematical structure to represent relationships between the input 
-and output variables. Although increasing the polynomial degree allows more complex relationships and interactions to be 
-modeled, the model remains restricted to the polynomial terms generated from the input variables. Consequently, it may 
-not capture all the underlying patterns in the dataset as effectively as the neural network. Despite this, polynomial 
-regression still provides a relatively accurate representation of the data while maintaining a much simpler model structure,
-as previously demonstrated in Figure 6 above.
-
-**training time (should apply to either case)**\
 The difference in training time is also expected due to the different approaches used by the models. While the neural network
-required about 20 seconds to train, the polynomial regression model required less than 1 second. Polynomial regression 
+required about 16 seconds to train, the polynomial regression model required less than 1 second. Polynomial regression 
 involves transforming the input variables into polynomial features and fitting a linear regression model to these features,
 which is a computationally inexpensive process compared to the repeated forward and backward passes required to train the 
 neural network over multiple epochs.
@@ -485,7 +460,7 @@ tested simultaneously to determine whether a better overall configuration can be
 A fully connected neural network was developed to predict the specific growth, death and production rates of cells. Five 
 hyperparameters were investigated to improve prediction accuracy while considering model complexity and computational time.
 The selected neural network consists of three hidden layers with 32 neurons each, a tanh activation function, a learning rate of 
-XXX, a batch size of XXX and a weight decay of 0. The results indicate that increasing model complexity does not necessarily 
+0.001, a batch size of 1024 and a weight decay of 0. The results indicate that increasing model complexity does not necessarily 
 improve prediction accuracy.
 The optimized neural network achieved a lower average NRMSE than the optimized polynomial regression model, indicating better 
 prediction accuracy. However, polynomial regression required considerably less training time. Therefore, the neural network is 
