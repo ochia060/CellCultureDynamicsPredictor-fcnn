@@ -377,10 +377,10 @@ lowest average NRMSE was selected as the optimal. The results are presented in T
 Table 8. Average NRMSE and mean training time for different polynomial degrees
 |Polynomial Degree|Average NRMSE|Mean Training Time (s)|
 |-----------------|-------------|----------------------|
-|1                |0.00687      |0.07251               |
-|2                |0.02573      |0.05940               |
-|3                |0.10450      |0.05333               |
-|4                |0.29924      |0.05067               |
+|1                |0.07251      |0.00687               |
+|2                |0.05940      |0.02573               |
+|3                |0.05333      |0.10450               |
+|4                |0.05067      |0.29924               |
 
 The results show that increasing the polynomial degree improves prediction accuracy, indicated by the decreasing values 
 for the average NRMSE. This result is also demonstrated in Figure 5, which presents the mean NRMSE for each target parameter
