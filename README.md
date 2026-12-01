@@ -443,5 +443,9 @@ involves transforming the input variables into polynomial features and fitting a
 which is a computationally inexpensive process compared to the repeated forward and backward passes required to train the 
 neural network over multiple epochs.
 
-
+### Future improvements
+Due to computational time constraints, most hyperparameters were optimized individually while keeping the remaining parameters 
+constant. However, the optimal value of one hyperparameter may depend on the values of others. With additional computational 
+resources, different combinations of hidden-layer configurations, activation functions, learning rates and batch sizes could be 
+tested simultaneously to determine whether a better overall configuration can be obtained.
 
