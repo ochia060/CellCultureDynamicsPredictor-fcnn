@@ -451,6 +451,14 @@ tested simultaneously to determine whether a better overall configuration can be
 
 
 ## Conclusion
+A fully connected neural network was developed to predict the specific growth, death and production rates of cells. Five 
+hyperparameters were investigated to improve prediction accuracy while considering model complexity and computational time.
+The selected neural network consists of three hidden layers with 32 neurons each, a tanh activation function, a learning rate of 
+XXX, a batch size of XXX and a weight decay of 0. The results indicate that increasing model complexity does not necessarily 
+improve prediction accuracy.
+The optimized neural network achieved a lower average NRMSE than the optimized polynomial regression model, indicating better 
+prediction accuracy. However, polynomial regression required considerably less training time. Therefore, the neural network is 
+more suitable when prediction accuracy is prioritized, while polynomial regression offers greater computational efficiency.
 
 
 
