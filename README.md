@@ -200,7 +200,7 @@ the known target values. The dashed line represents 1:1 ratio meaning that each 
 real value, when data points are closer to the line we can infer a smaller prediction errors. This plot is shown below,
 in Figure 3.
 
-Figure 3. Actual vs predicted values of the optimized neural network model
+Figure 3. Actual vs predicted values of the first model
 ![best_model_predictions.png](figures/best_model_predictions.png)
 
 The death-rate predictions follow the line relatively closely, although some differences remain between the actual and 
