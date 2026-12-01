@@ -58,14 +58,11 @@ smaller batches produce less consistent weight updates, while larger batches pro
 AdamW is an optimizer allowing to recalibrate the weight of connections to improve predictions and reduce errors  after each batch.  
 
 ### Determination of the number of epochs
-The test_epochs() function is used to examine how training and validation losses change over time and determine a 
-reasonable number of epochs (or how many times the data is read). This is important because because training too few epochs 
-may prevent the model from learning sufficiently, while using an unnecessarily large number increases computational time 
-without a significant improvement. 
+The test_epochs() function is used to examine how training and validation losses change over time and determine a reasonable number of epochs (or how many times the data is read). This is important because because training too few epochs may prevent the model from learning sufficiently, while using an unnecessarily large number increases computational time without a significant improvement. 
 
-A preliminary neural network with two hidden layers containing 16 and 8 neurons is trained for 1,000 epochs. The function 
-records the training and validation losses and generates a graph showing both curves against the number of epochs. The 
-resulting figure is saved as figures/epoch_loss.png. 
+The test_epochs() function is used to examine how training and validation losses change over time and determine a reasonable number of epochs (or how many times the data is read). This is important because because training too few epochs may prevent the model from learning sufficiently, while using an unnecessarily large number increases computational time without a significant improvement. 
+
+A  neural network (32, 32, 32)  is trained for 1,000 epochs. The function records the training and validation losses and generates a graph showing both curves against the number of epochs.
 
 ### Initial model comparison and evaluation
 The grid_search() function is used to compare neural networks with different hyperparameter combinations. It employs a 
