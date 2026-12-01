@@ -354,7 +354,7 @@ The closer the predicted values are to the diagonal line representing perfect pr
 reproduces the actual values. This provides a visual assessment of the model's ability to predict the specific growth rate,
 specific death rate, and the specific production rate.
 
-**POLYNOMIAL LOWER NRMSE THAN NEURAL MODEL**
+**POLYNOMIAL LOWER NRMSE THAN NEURAL MODEL**\
 When comparing the optimized polynomial regression model with the optimized neural network, it can be seen that the neural
 network results in a larger average NRMSE 0f 0.37377 in comparison to 0.05067 for polynomial regression, and a larger 
 average training time of 20.04s, in comparison to 0.046s for the neural network and polynomial mode respectively. 
@@ -372,7 +372,7 @@ requirements and amount of data needed to achieve good generalization. The neura
 the relationships within the dataset, possibly due to limitations in the architecture, training duration, or hyperparameter
 configuration.
 
-**POLYNOMIAL HIGHER NRMSE THAN NEURAL MODEL**
+**POLYNOMIAL HIGHER NRMSE THAN NEURAL MODEL**\
 The optimized neural network achieved a lower average NRMSE than the polynomial regression model, indicating better overall 
 prediction accuracy for the three target parameters. However, polynomial regression required substantially 
 less training time. This difference can be explained by the different modeling approaches and computational requirements 
@@ -392,7 +392,7 @@ not capture all the underlying patterns in the dataset as effectively as the neu
 regression still provides a relatively accurate representation of the data while maintaining a much simpler model structure,
 as previously demonstrated in Figure 6 above.
 
-**training time (should apply to either case)**
+**training time (should apply to either case)**\
 The difference in training time is also expected due to the different approaches used by the models. While the neural network
 required about 20 seconds to train, the polynomial regression model required less than 1 second. Polynomial regression 
 involves transforming the input variables into polynomial features and fitting a linear regression model to these features,
