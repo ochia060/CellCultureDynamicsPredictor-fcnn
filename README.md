@@ -290,14 +290,58 @@ were approximately 0.0055, 0.0264 and 0.0038 for growth, death and production, r
 the average NRMSE was low for the death rate as indicates the SD the NMRSE were not consistent and so their average would 
 be influenced by the general trend.
 
+### Impact of hidden layers on model error
+The impact of the number of neurons in each hidden layer was investigated using 3-fold cross validation while keeping the 
+other neural network hyperparameters constant. The average NRMSE across the three target parameters was calculated for each 
+architecture. The results of this comparison are compiled below in Table 5.
+
+Table 5. Average NRMSE and mean training time for different hidden layer configurations
+|Hidden Layers|Average NRMSE|Mean Training Time (s)|
+|-------------|-------------|----------------------|
+|(8, 8, 8)|0.38776|15.79|
+|(16, 16, 16)|0.38293|16.04|
+|(32, 32, 32)|0.38439|16.71|
+|(64, 64, 64)|0.38544|18.87|
+|(128, 128, 128)|0.38830|23.45|
+
+The results indicate that increasing the number of neurons in each hidden layer does not necessarily improve the prediction 
+accuracy of the model. The lowest average NRMSE was obtained for the (16, 16, 16) architecture, while the highest was obtained 
+for the (128, 128, 128) architecture.
+Although the (16, 16, 16) architecture resulted in a lower average NRMSE than the (32, 32, 32) architecture, the difference was 
+only 0.38%. Because of this small difference the architecture of (32, 32, 32) selected during the initial grid search was 
+retained for the final neural network model.
+The mean training time increases with the number of neurons, ranging from approximately 16 to 23 seconds. Increasing the number 
+of neurons beyond the selected architecture therefore increases computational time without improving prediction accuracy.
+
+### Impact of activation function on model error
+The influence of the activation function on prediction accuracy was investigated using 3-fold cross validation, while keeping 
+the other neural network hyperparameters constant. The results of this comparison are compiled below in Table 6.
+
+Table 6. Average NRMSE and mean training time for different activation functions
+|Activation Function|Average NRMSE|Mean Training Time (s)|
+|-------------------|-------------|----------------------|
+|sigmoid             |0.38257      |15.74                 |
+|tanh                |0.38439      |16.29                 |
+|relu                |0.38446      |15.00                 |
+|leakyrelu           |0.38503      |15.48                 |
+
+The results indicate that the choice of activation function has a relatively small influence on the overall prediction error 
+for the selected architecture. Sigmoid resulted in the lowest average NRMSE, while leakyrelu resulted in the highest.
+However, the difference between sigmoid and tanh was only 0.47% which is small compared to the standard deviations observed across the three folds.
+Because of this, the tanh activation function selected during the initial grid search was retained for the final neural network 
+model. 
+The mean training times are also comparable across the four activation functions, ranging from approximately 15 to 16 seconds. 
+Thus, the choice of activation function does not appear to have a considerable impact on computational time for the 
+configurations investigated.
+
 ### Impact of weight decay on model error
 The optimal weight decay value was found to be 0.0. This value was chosen based on comparison of the average NRMSE 
 values for all target parameters across a 4-fold cross validation, while keeping the other neural network hyperparameters 
 constant. The average NRMSE across the three target parameters (specific growth rate, specific death rate, and specific 
 production rate) was calculated for each weight decay value, and the value corresponding to the lowest average NRMSE was 
-chosen as the optimal value. The results of this comparison are compiled below in Table 5.
+chosen as the optimal value. The results of this comparison are compiled below in Table 7.
 
-Table 5. Average NRMSE and mean training time for weight decay values
+Table 7. Average NRMSE and mean training time for weight decay values
 |Weight Decay|Average NRMSE |Mean Training Time (s) |
 |------------|--------------|-----------------------|
 |0           |0.38446       |16.69633               |
@@ -328,9 +372,9 @@ Thus, a difference in weight decay value does not seem to have a significant imp
 The optimized polynomial regression model was evaluated to compare the predictive performance and computational time 
 with those of the neural network. Polynomial degrees from 1 to 4 were investigated using 3-fold cross validation. 
 The average NRMSE across the three target parameters was calculated and compared, and the degree corresponding to the
-lowest average NRMSE was selected as the optimal. The results are presented in Table 6.
+lowest average NRMSE was selected as the optimal. The results are presented in Table 8.
 
-Table 6. Average NRMSE and mean training time for different polynomial degrees
+Table 8. Average NRMSE and mean training time for different polynomial degrees
 |Polynomial Degree|Average NRMSE|Mean Training Time (s)|
 |-----------------|-------------|----------------------|
 |1                |0.00687      |0.07251               |
