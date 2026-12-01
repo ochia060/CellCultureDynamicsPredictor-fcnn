@@ -449,3 +449,10 @@ constant. However, the optimal value of one hyperparameter may depend on the val
 resources, different combinations of hidden-layer configurations, activation functions, learning rates and batch sizes could be 
 tested simultaneously to determine whether a better overall configuration can be obtained.
 
+
+## Conclusion
+
+
+
+
+
